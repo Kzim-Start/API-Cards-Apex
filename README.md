@@ -20,6 +20,7 @@
 ## API REST — Express
 - `express.json()` e `express.static()`
 - Array de objetos em memória
+- ID autoincrementável (`proximoId++`)
 - GET — `res.json()`
 - POST — `push()`
 - PUT — `find()`

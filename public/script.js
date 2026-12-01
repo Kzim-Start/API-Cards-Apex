@@ -28,6 +28,7 @@ async function carregar() {
 
     for (const lenda of lendas) {
         const item = document.createElement("li");
+        item.id = "card-" + lenda.id;
         item.textContent = lenda.nome + " - " + lenda.classe;
 
         // Banner com as iniciais e a classe da lenda.
@@ -35,7 +36,7 @@ async function carregar() {
         banner.className = "banner";
         banner.dataset.letra = lenda.nome.split(/\s+/).map(p => p[0]).join("").slice(0, 2).toUpperCase();
         banner.dataset.classe = lenda.classe.toLowerCase();
-        banner.textContent = "APX // " + String(lenda.id).padStart(3, "0");
+        banner.textContent = "APX // ID " + String(lenda.id).padStart(3, "0");
         item.prepend(banner);
 
         const editar = document.createElement("button");
