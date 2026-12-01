@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #eee; color: #222; }
+header, footer { background: #a62424; color: white; padding: 16px; text-align: center; }
+main { max-width: 650px; margin: 20px auto; padding: 16px; background: white; }
+form { display: flex; flex-direction: column; gap: 8px; }
+input, button { padding: 9px; font: inherit; }
+button { background: #a62424; color: white; border: 0; cursor: pointer; }
+ul { padding: 0; list-style: none; }
+li { padding: 12px 0; border-bottom: 1px solid #ddd; overflow-wrap: anywhere; }
+li button { margin: 5px; }
