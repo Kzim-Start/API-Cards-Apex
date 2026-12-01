@@ -57,18 +57,51 @@ li {
     font-weight: bold;
     overflow-wrap: anywhere;
 }
-li::before {
-    content: "APEX";
-    display: grid;
-    place-items: center;
-    min-height: 100px;
-    background: linear-gradient(135deg, #802c37, #291c28);
+/* Banner inspirado nos cards originais */
+.banner {
+    --cor: #e56f70;
+    --simbolo: "⟡";
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    height: 160px;
+    padding: 12px;
     border-radius: 6px;
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 6px;
-    color: #ffffff;
-    margin-bottom: 6px;
+    background:
+        radial-gradient(circle at 54% 52%, transparent 37px, #ffffff20 38px, transparent 39px, transparent 60px, #ffffff24 61px, transparent 62px, transparent 83px, #ffffff18 84px, transparent 85px),
+        linear-gradient(145deg, #343b4a, #191c24 75%);
+    border-bottom: 2px solid var(--cor);
+    color: #d1d5df;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.banner[data-classe="assalto"] { --cor: #f19e65; --simbolo: "✦"; }
+.banner[data-classe="batedor"] { --cor: #65d3b0; --simbolo: "◎"; }
+.banner[data-classe="controle"] { --cor: #b78fe5; --simbolo: "▣"; }
+.banner[data-classe="suporte"] { --cor: #84d6d1; --simbolo: "✚"; }
+.banner::before {
+    content: var(--simbolo);
+    position: absolute;
+    right: 10%;
+    top: 12%;
+    font-size: 110px;
+    color: var(--cor);
+    opacity: .25;
+    z-index: -1;
+}
+.banner::after {
+    content: attr(data-letra);
+    position: absolute;
+    bottom: -17px;
+    left: 50%;
+    transform: translateX(-50%) skewX(-9deg);
+    font-size: 144px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -7px;
+    color: #ececf0;
+    text-shadow: 7px 5px 0 var(--cor);
+    white-space: nowrap;
 }
 li button { font-size: 14px; }
 li button:first-of-type { margin-top: auto; background: #353e50; }

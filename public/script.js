@@ -30,6 +30,14 @@ async function carregar() {
         const item = document.createElement("li");
         item.textContent = lenda.nome + " - " + lenda.classe;
 
+        // Banner com as iniciais e a classe da lenda.
+        const banner = document.createElement("div");
+        banner.className = "banner";
+        banner.dataset.letra = lenda.nome.split(/\s+/).map(p => p[0]).join("").slice(0, 2).toUpperCase();
+        banner.dataset.classe = lenda.classe.toLowerCase();
+        banner.textContent = "APX // " + String(lenda.id).padStart(3, "0");
+        item.prepend(banner);
+
         const editar = document.createElement("button");
         editar.textContent = "Editar";
         editar.onclick = () => editarLenda(lenda);
